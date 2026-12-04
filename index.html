@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f5132">
 <title>وسام – شهادات التحفيز</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Gulzar&family=El+Messiri:wght@400;600&family=Reem+Kufi:wght@700&family=Lalezar&family=Alexandria:wght@400;600&family=Marhey:wght@700&family=Lemonada:wght@700&family=Readex+Pro:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE: دافئ، وقور، فرِح — شهادة تُعلَّق في البيت
    IDEA: لوحة شهادة مذهّبة من مدارس التحفيظ، والمعلم يختمها بنفسه
@@ -279,7 +278,7 @@ function updateWA(){const n=$('#name').value.trim(),hq=$('#halaqa').value.trim()
  const txt=`🌟 ${TITLES[st.title]} 🌟\nبارك الله في ${st.g==='m'?'ابننا الطالب':'ابنتنا الطالبة'}: ${n}${hq?' – '+hq:''}\n${$('#body').value}\n${$('#school').value}`;
  $('#wa').href='https://wa.me/?text='+encodeURIComponent(txt)}
 
-const fontsReady=Promise.all(['700 100px "Aref Ruqaa"','400 40px Amiri','700 40px Amiri','400 80px Gulzar','400 40px "El Messiri"','600 40px "El Messiri"','700 80px "Reem Kufi"','400 80px Lalezar','400 40px Alexandria','600 40px Alexandria','700 80px Marhey','700 80px Lemonada','400 40px "Readex Pro"','600 40px "Readex Pro"','400 40px "Noto Naskh Arabic"','600 40px "Noto Naskh Arabic"'].map(f=>document.fonts.load(f))).catch(()=>{});
+const fontsReady=Promise.all(['700 100px "Aref Ruqaa"','400 40px Amiri','700 40px Amiri','400 80px Gulzar','400 40px "El Messiri"','600 40px "El Messiri"','700 80px "Reem Kufi"','400 80px Lalezar','400 40px Alexandria','600 40px Alexandria','700 80px Marhey','700 80px Lemonada','400 40px "Readex Pro"','600 40px "Readex Pro"','400 40px "Noto Naskh Arabic"','600 40px "Noto Naskh Arabic"'].map(f=>document.fonts.load(f,'شهادة شكر 1448'))).catch(()=>{});
 draw();fontsReady.then(draw);document.fonts.ready.then(draw);
 
 // save / copy
@@ -308,7 +307,7 @@ $('#mk').onclick=async()=>{const list=[...new Set($('#names').value.split('\n').
   bt.onclick=async()=>{const r=await saveOne(b,n);bt.textContent=r?'حُفظت ✔':r===false?'أُلغي':'اضغط مطوّلاً على الصورة'};
   row.append(sp,bt);d.append(im,row);$('#thumbs').appendChild(d)}
  draw();$('#zip').hidden=false;$('#bmsg').textContent=`جاهزة ✔ عدد الشهادات: ${list.length}`};
-function loadZip(){return window.JSZip?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+function loadZip(){return window.JSZip?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='jszip.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 $('#zip').onclick=async()=>{if(!made.length)return;$('#bmsg').textContent='جارٍ التجهيز…';
  try{await loadZip();const z=new JSZip();const used={};made.forEach(m=>{let f=fileName(m.n);if(used[f])f=f.replace('.jpg',` ${++used[f]}.png`);else used[f]=1;z.file(f,m.b)});
   const out=await z.generateAsync({type:'blob'});const r=await saveOne(out,'شهادات المتميزين');
@@ -367,5 +366,6 @@ ${ai.e?'أضف نجوماً ورموزاً لطيفة مثل ⭐🌟✨🏅🌙 
  finally{busy=false;$('#gen3').textContent='✨ اقترح ثلاث عبارات'}};
 }
 </script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
 </html>
