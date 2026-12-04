@@ -175,9 +175,7 @@ const FS=[
  {n:'قمرة',q:1,nm:'Alexandria',nw:700},
  {n:'عبد الراضي',q:1,qp:'ع:',nm:'Alexandria',nw:700},
  {n:'نستعليق فاخر',t:'Gulzar',tw:400,nm:'Gulzar',nw:400},
- {n:'رقعة كلاسيكي',t:'"Aref Ruqaa"',tw:700,nm:'"Aref Ruqaa"',nw:700},
- {n:'المسيري الأنيق',t:'"El Messiri"',tw:700,nm:'"El Messiri"',nw:600},
- {n:'كوفي حديث',t:'"Reem Kufi"',tw:700,nm:'"Reem Kufi"',nw:700}];
+ {n:'المسيري الأنيق',t:'"El Messiri"',tw:700,nm:'"El Messiri"',nw:600}];
 const TITLES=['شهادة شكر وتقدير','شهادة تميّز','نجم الأسبوع','المتميّز الشهري','وسام أهل القرآن'];
 const PRE=[
  {k:'الحفظ',m:'لتميّزه في حفظ كتاب الله تعالى وإتقانه، سائلين الله أن يجعله من أهل القرآن الذين هم أهل الله وخاصّته.',f:'لتميّزها في حفظ كتاب الله تعالى وإتقانه، سائلين الله أن يجعلها من أهل القرآن الذين هم أهل الله وخاصّته.'},
@@ -337,7 +335,7 @@ function updateWA(){const n=$('#name').value.trim(),hq=$('#halaqa').value.trim()
  const txt=`🌟 ${TITLES[st.title]} 🌟\nبارك الله في ${st.g==='m'?'ابننا الطالب':'ابنتنا الطالبة'}: ${n}${hq?' – '+hq:''}\n${$('#body').value}\n${$('#school').value}`;
  $('#wa').href='https://wa.me/?text='+encodeURIComponent(txt)}
 
-const fontsReady=Promise.all(['400 80px Gulzar','700 80px "Aref Ruqaa"','700 80px "El Messiri"','600 80px "El Messiri"','700 80px "Reem Kufi"','400 40px Alexandria','600 40px Alexandria'].map(f=>document.fonts.load(f,'شهادة شكر 1448'))).catch(()=>{});
+const fontsReady=Promise.all(['400 80px Gulzar','700 80px "Aref Ruqaa"','700 80px "El Messiri"','600 80px "El Messiri"','400 40px Alexandria','600 40px Alexandria'].map(f=>document.fonts.load(f,'شهادة شكر 1448'))).catch(()=>{});
 draw();fontsReady.then(draw);document.fonts.ready.then(draw);
 
 // save / copy
