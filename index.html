@@ -56,7 +56,7 @@ svg.q{height:1.45em;width:auto;vertical-align:-.3em;display:inline-block;overflo
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-size:14px}
 .chip[aria-pressed=true]{background:var(--g);color:#f3dc8e;border-color:var(--gold);font-weight:700}
-.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tpls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .tpl{border:2px solid var(--line);border-radius:10px;padding:0;cursor:pointer;background:none;overflow:hidden}
 .tpl[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .tpl span{display:block;height:46px}.tpl b{display:block;font-size:12px;padding:4px 0;font-weight:600}
@@ -167,7 +167,9 @@ const TPL=[
  {id:'iv',band:'#ece0c6',n:'عاجي ذهبي',bg:['#fffdf8','#f2e8d3'],fr:'#a8843a',ink:'#2d261a',mut:'#7a6a4c',nm:'#1f2a44',pat:.09,pane:'rgba(255,255,255,.55)',gold:['#d6b25e','#a8843a','#6f5420','#c9a24c'],sw:'linear-gradient(135deg,#fffdf8,#e9dcbf)'},
  {id:'wh',band:'#e4e7ef',n:'أبيض ملكي',bg:['#ffffff','#f3f1ec'],fr:'#1f2a44',ink:'#1f2a44',mut:'#5a6478',nm:'#1f2a44',pat:.05,pane:'rgba(255,255,255,.7)',gold:['#d9b866','#b08d3c','#7a5e22','#cfa94f'],sw:'linear-gradient(135deg,#ffffff,#e8e4da)'},
  {id:'sk',band:'#d3e0ef',n:'لؤلؤي سماوي',bg:['#fbfdff','#e6eef7'],fr:'#2f4a73',ink:'#1f2a44',mut:'#5b6b85',nm:'#1f3a66',pat:.06,pane:'rgba(255,255,255,.6)',gold:['#d9b866','#b08d3c','#7a5e22','#cfa94f'],sw:'linear-gradient(135deg,#fbfdff,#dbe6f2)'},
- {id:'sd',band:'#ead6b6',n:'رملي برونزي',bg:['#fffaf2','#f0e0c8'],fr:'#8c5a2b',ink:'#3b2a1a',mut:'#7d6249',nm:'#5a3418',pat:.08,pane:'rgba(255,255,255,.5)',gold:['#d9a866','#a8743a','#6e4520','#c48d4f'],sw:'linear-gradient(135deg,#fffaf2,#ead3b1)'}];
+ {id:'sd',band:'#ead6b6',n:'رملي برونزي',bg:['#fffaf2','#f0e0c8'],fr:'#8c5a2b',ink:'#3b2a1a',mut:'#7d6249',nm:'#5a3418',pat:.08,pane:'rgba(255,255,255,.5)',gold:['#d9a866','#a8743a','#6e4520','#c48d4f'],sw:'linear-gradient(135deg,#fffaf2,#ead3b1)'},
+ {id:'tl',band:'#1f9a91',n:'فيروزي ذهبي',bg:['#ffffff','#edf5f4'],fr:'#178a82',ink:'#24403e',mut:'#5d7775',nm:'#147a73',pat:.05,pane:'rgba(255,255,255,.6)',gold:['#e3c27a','#b8913f','#7d5f22','#d6b064'],sw:'linear-gradient(135deg,#ffffff,#1f9a91)'},
+ {id:'gr',band:'#585b63',n:'رمادي ذهبي',bg:['#ffffff','#f3f2ef'],fr:'#b08d3c',ink:'#3a3a3a',mut:'#6d6a63',nm:'#a8843a',pat:.05,pane:'rgba(255,255,255,.6)',gold:['#e8cd86','#c19b45','#80601f','#dbb85f'],sw:'linear-gradient(135deg,#ffffff,#585b63)'}];
 const BODY='Alexandria';
 const FS=[
  {n:'قمرة',q:1,nm:'Alexandria',nw:700},
