@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f2a44">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="وسام"><meta name="theme-color" content="#f6efe0">
 <title>وسام – شهادات التحفيز</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -28,6 +28,8 @@ svg.q{height:1.45em;width:auto;vertical-align:-.3em;display:inline-block;overflo
 .top h1{font:700 34px/1.1 "Aref Ruqaa",serif;margin:0;color:#a8843a}
 .top p{margin:0;font-size:14px;color:#76694f}
 .tabs{display:flex;gap:6px;margin-inline-start:auto}
+.hacts{display:flex;gap:6px;flex-wrap:wrap}.hb{min-height:44px;padding:8px 16px;font-size:14px;border:1px solid var(--line);background:#fffdf8;color:#1f2a44}.hb.w{background:#1f9d55;color:#fff;border-color:#1f9d55}
+.dlg{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:50;padding:16px}.dlg[hidden]{display:none}.dlgb{background:var(--card);border-radius:16px;padding:22px;max-width:420px;border-top:5px solid var(--gold)}.dlgb h3{margin:0 0 8px;font-size:19px;color:#1f2a44}.dlgb p{margin:0 0 16px;line-height:1.9;white-space:pre-line}
 .tabs button{border:1px solid var(--line);background:#fffdf8;color:#1f2a44;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
 .tabs button[aria-selected=true]{background:#1f2a44;color:#f3dc8e;border-color:#1f2a44;font-weight:700}
 </style>
@@ -37,7 +39,9 @@ svg.q{height:1.45em;width:auto;vertical-align:-.3em;display:inline-block;overflo
     <button role="tab" aria-selected="true" data-tab="cert">الشهادة</button>
     <button role="tab" aria-selected="false" data-tab="ai">صياغة عبارة شكر</button>
   </nav>
+  <div class="hacts"><button class="btn hb" id="install" hidden>⤓ تثبيت الأداة</button><a class="btn hb w" id="shareWa" href="#" target="_blank" rel="noopener">أرسلها لزملائك</a></div>
 </header>
+<div class="dlg" id="dlg" hidden><div class="dlgb"><h3>تثبيت «وسام» على جهازك</h3><p id="dlgTxt"></p><button class="btn p" id="dlgOk">حسناً</button></div></div>
 
 <style>
 .wrap{max-width:1280px;margin:auto;padding:clamp(16px,3vw,32px) max(4vw,16px)}
@@ -369,6 +373,22 @@ $('#zip').onclick=async()=>{if(!made.length)return;$('#bmsg').textContent='جا�
   const out=await z.generateAsync({type:'blob'});const r=await saveOne(out,'شهادات المتميزين');
   if(r===null){$('#bmsg').textContent='التنزيل الجماعي غير متاح هنا؛ احفظ كل شهادة بزرها.';return}
   $('#bmsg').textContent=r?'تم تنزيل الملف المضغوط ✔':'أُلغي التنزيل.'}catch(e){$('#bmsg').textContent='تعذّر التجهيز، احفظ كل شهادة بزرها.'}};
+
+// install + share
+const SITE='https://anasakeela.github.io/wisam/';
+$('#shareWa').href='https://wa.me/?text='+encodeURIComponent('🌟 أداة «وسام» لصناعة شهادات الشكر والتحفيز لطلاب حلقات القرآن الكريم\nاختر القالب واكتب اسم الطالب، واحفظ الشهادة صورة جاهزة للإرسال.\n'+SITE+'\nإعداد أ. أنس حسام عكيلة');
+let deferredInstall=null;const onSite=/github\.io$/.test(location.hostname)||location.hostname==='localhost';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(onSite&&!standalone)$('#install').hidden=false;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(!standalone)$('#install').hidden=false});
+addEventListener('appinstalled',()=>{$('#install').hidden=true});
+$('#dlgOk').onclick=()=>{$('#dlg').hidden=true};
+$('#install').onclick=async()=>{if(deferredInstall){deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;return}
+ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),mac=/Macintosh/.test(ua)&&!ios,safari=/Safari/.test(ua)&&!/Chrome|CriOS|Edg|FxiOS/.test(ua);
+ $('#dlgTxt').textContent=ios?'١. اضغط زر المشاركة في أسفل المتصفح (المربع والسهم).\n٢. اختر «إضافة إلى الشاشة الرئيسية».\n٣. اضغط «إضافة»، فتظهر أيقونة «وسام» على الشاشة.'
+  :mac&&safari?'من قائمة «ملف» في الأعلى اختر «إضافة إلى Dock»، فتظهر أيقونة «وسام» في شريط التطبيقات.'
+  :'افتح قائمة المتصفح (النقاط الثلاث ⋮) ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+ $('#dlg').hidden=false};
 
 // tabs
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
